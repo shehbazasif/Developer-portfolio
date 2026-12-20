@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #08090C;
+  --color-panel: #0F1116;
+  --color-panel-2: #151820;
+  --color-line: #232733;
+  --color-fg: #E8EAF0;
+  --color-dim: #8A90A2;
+  --color-mint: #6EF5A8;
+  --color-violet: #B69CFF;
+  --color-amber: #FFC86B;
+  --color-sky: #7CC7FF;
+  --color-rose: #FF7A9C;
+
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  body { @apply bg-bg text-fg font-sans antialiased; }
+  ::selection { background: var(--color-mint); color: var(--color-bg); }
+  :focus-visible { outline: 2px solid var(--color-mint); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer components {
+  /* One type scale. Nothing below 13px. */
+  .t-hero { font-weight: 600; letter-spacing: -0.05em; line-height: .95; font-size: clamp(3rem, 9vw, 7.5rem); }
+  .t-h2 { font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
+  .t-h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .t-lead { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.55; }
+  .t-body { font-size: 1.0625rem; line-height: 1.65; }
+  .eyebrow { @apply font-mono text-[13px] uppercase tracking-[0.12em] text-dim; }
+  .comment { @apply font-mono text-[14px] text-dim; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-panel-2 px-3 py-1.5 font-mono text-[13px] text-dim ring-1 ring-line; }
+  .btn { @apply inline-flex h-13 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition; }
+  .btn-mint { @apply bg-mint text-bg hover:bg-[#8BFFBE]; }
+  .btn-ghost { @apply bg-panel-2 text-fg ring-1 ring-line hover:ring-dim; }
+  .panel { @apply rounded-[24px] bg-panel ring-1 ring-line; }
+  kbd { @apply rounded-md bg-panel-2 px-1.5 py-0.5 font-mono text-[12px] text-dim ring-1 ring-line; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(80% 70% at 50% 30%, #000 30%, transparent 80%);
+  }
+
+  /* syntax colours */
+  .tk-kw { color: var(--color-violet); }
+  .tk-str { color: var(--color-mint); }
+  .tk-num { color: var(--color-amber); }
+  .tk-key { color: var(--color-sky); }
+  .tk-fn { color: var(--color-amber); }
+  .tk-cm { color: #5C6375; font-style: italic; }
+  .tk-p { color: #9AA1B4; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+}
