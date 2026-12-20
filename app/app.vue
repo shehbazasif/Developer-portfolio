@@ -16,7 +16,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
 
 <template>
   <div class="min-h-dvh overflow-x-clip">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-mint focus:px-3 focus:py-2 focus:text-bg">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus: focus:bg-accent focus:px-3 focus:py-2 focus:text-bg">Skip to content</a>
     <NavBar />
     <main id="main"><NuxtPage /></main>
     <SiteFooter />

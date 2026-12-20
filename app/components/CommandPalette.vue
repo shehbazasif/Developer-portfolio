@@ -40,9 +40,9 @@ function key(e: KeyboardEvent) {
   <Teleport to="body">
     <Transition enter-from-class="opacity-0" leave-to-class="opacity-0" enter-active-class="transition duration-150" leave-active-class="transition duration-100">
       <div v-if="open" class="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-3 pt-[12vh] backdrop-blur-sm" @click.self="open = false">
-        <div role="dialog" aria-modal="true" aria-label="Command menu" class="w-full max-w-xl overflow-hidden rounded-[20px] bg-panel shadow-2xl ring-1 ring-line" @keydown="key">
+        <div role="dialog" aria-modal="true" aria-label="Command menu" class="w-full max-w-xl overflow-hidden bg-panel shadow-2xl ring-1 ring-line" @keydown="key">
           <div class="flex items-center gap-3 border-b border-line px-5">
-            <span class="font-mono text-[15px] text-mint" aria-hidden="true">❯</span>
+            <span class="font-mono text-[15px] text-accent" aria-hidden="true">❯</span>
             <input ref="input" v-model="q" type="text" placeholder="Type a command or search…" aria-label="Search commands" role="combobox" aria-controls="cmd-list" :aria-activedescendant="`cmd-${sel}`" class="h-15 w-full bg-transparent text-[17px] text-fg placeholder:text-dim focus:outline-none">
             <kbd>esc</kbd>
           </div>
@@ -51,7 +51,7 @@ function key(e: KeyboardEvent) {
               <li v-if="i === 0 || list[i - 1]!.group !== c.group" role="presentation" class="px-3 pb-1.5 pt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-dim">{{ c.group }}</li>
               <li
                 :id="`cmd-${i}`" role="option" :aria-selected="i === sel"
-                class="flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-3 text-[15px]"
+                class="flex cursor-pointer items-center justify-between gap-4 px-3 py-3 text-[15px]"
                 :class="i === sel ? 'bg-panel-2 text-fg ring-1 ring-line' : 'text-fg/80'"
                 @mouseenter="sel = i" @click="c.run()"
               >
