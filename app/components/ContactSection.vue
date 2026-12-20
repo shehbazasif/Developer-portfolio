@@ -25,7 +25,7 @@ async function submit(e: Event) {
   <section id="contact" class="scroll-mt-24">
     <div class="mx-auto grid max-w-6xl gap-12 px-5 py-28 sm:px-8 lg:grid-cols-[1fr_1.1fr]">
       <div class="reveal">
-        <p class="eyebrow"><span class="text-mint">05.</span> contact</p>
+        <p class="eyebrow"><span class="text-mint">06.</span> contact</p>
         <h2 class="t-h2 mt-4">Let's build<br><span class="text-dim">something</span> <span class="text-mint">real.</span></h2>
         <p class="t-lead mt-6 max-w-md text-fg/75">{{ profile.available }}. Frontend roles, product teams, or a freelance build. I reply within two working days.</p>
         <a :href="`mailto:${profile.email}`" class="mt-8 inline-flex items-center gap-2 break-all border-b border-mint pb-1 text-[clamp(1.125rem,2vw,1.375rem)] font-medium hover:text-mint">{{ profile.email }} <span aria-hidden="true">↗</span></a>

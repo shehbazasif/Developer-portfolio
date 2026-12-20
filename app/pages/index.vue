@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { profile, projects, stack, principles, experience } from '~/data/site'
+import { profile, projects, stack, principles, experience, aiWork } from '~/data/site'
 const open = usePalette()
 const pad = (n: number) => String(n + 1).padStart(2, '0')
-const tech = ['Vue 3', 'Nuxt', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite', 'Pinia', 'Netlify', 'Playwright', 'Figma', 'Git', 'HTML5', 'CSS3', 'Accessibility']
+const tech = ['Vue 3', 'Nuxt', 'TypeScript', 'Python', 'LLM APIs', 'RAG', 'Azure OpenAI', 'PyTorch', 'JavaScript', 'Tailwind CSS', 'Vite', 'Pinia', 'Netlify', 'Playwright', 'Figma', 'Git', 'HTML5', 'CSS3', 'Accessibility']
 </script>
 
 <template>
@@ -89,11 +89,39 @@ const tech = ['Vue 3', 'Nuxt', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite
       </div>
     </section>
 
+    <!-- AI & LLM -->
+    <section id="ai" class="scroll-mt-24 border-t border-line">
+      <div class="mx-auto max-w-6xl px-5 py-28 sm:px-8">
+        <div class="reveal grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <p class="eyebrow"><span class="text-mint">02.</span> ai &amp; llm</p>
+            <h2 class="t-h2 mt-4">AI that ships<br><span class="text-dim">with guardrails</span><span class="text-mint">.</span></h2>
+          </div>
+          <p class="t-body max-w-sm text-dim">LLM features I've built in Python and Azure: RAG, assistants, agents and auto-grading, with prompt-injection checks and a person in the loop.</p>
+        </div>
+        <ul class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <li v-for="(a, i) in aiWork" :key="a.org + a.title" class="panel reveal flex flex-col p-7 transition hover:ring-mint/40">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[14px] text-mint">{{ pad(i) }}</span>
+              <span class="chip !text-fg">{{ a.org }}</span>
+            </div>
+            <h3 class="mt-7 text-[clamp(1.25rem,1.8vw,1.5rem)] font-semibold leading-snug tracking-[-0.02em]">{{ a.title }}</h3>
+            <p v-if="a.metric" class="mt-3 text-[28px] font-semibold tracking-[-0.03em] text-mint">{{ a.metric }}</p>
+            <p class="t-body mt-3 text-fg/75">{{ a.body }}</p>
+            <p v-if="a.guard" class="mt-4 flex gap-2 rounded-xl bg-bg px-4 py-3 text-[15px] leading-snug text-fg/80 ring-1 ring-line"><span class="text-amber" aria-hidden="true">⛨</span><span>{{ a.guard }}</span></p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-6" aria-label="Tech used">
+              <li v-for="t in a.tags" :key="t" class="rounded-md bg-panel-2 px-2.5 py-1 font-mono text-[13px] text-fg/80 ring-1 ring-line">{{ t }}</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- STACK -->
     <section id="stack" class="scroll-mt-24 border-y border-line bg-panel/50">
       <div class="mx-auto max-w-6xl px-5 py-28 sm:px-8">
         <div class="reveal">
-          <p class="eyebrow"><span class="text-mint">02.</span> stack</p>
+          <p class="eyebrow"><span class="text-mint">03.</span> stack</p>
           <h2 class="t-h2 mt-4">What I build with<span class="text-mint">.</span></h2>
         </div>
         <div class="reveal mt-14 overflow-hidden rounded-[24px] ring-1 ring-line">
@@ -115,7 +143,7 @@ const tech = ['Vue 3', 'Nuxt', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite
 
         <!-- principles -->
         <div class="mt-20">
-          <p class="eyebrow reveal"><span class="text-mint">03.</span> how I write code</p>
+          <p class="eyebrow reveal"><span class="text-mint">04.</span> how I write code</p>
           <ul class="mt-8 grid gap-4 sm:grid-cols-2">
             <li v-for="(pr, i) in principles" :key="pr.title" class="panel reveal group p-7 transition hover:ring-mint/40">
               <div class="flex items-center justify-between">
@@ -134,7 +162,7 @@ const tech = ['Vue 3', 'Nuxt', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite
     <section id="experience" class="scroll-mt-24">
       <div class="mx-auto grid max-w-6xl gap-12 px-5 py-28 sm:px-8 lg:grid-cols-[1fr_2fr]">
         <div class="reveal">
-          <p class="eyebrow"><span class="text-mint">04.</span> experience</p>
+          <p class="eyebrow"><span class="text-mint">05.</span> experience</p>
           <h2 class="t-h2 mt-4">git log<span class="text-mint">.</span></h2>
           <p class="t-body mt-6 max-w-xs text-dim">Six years across Pakistan, Greece and Qatar, always between design and code.</p>
           <p class="mt-6 font-mono text-[14px] text-dim">$ git log --oneline --author=shehbaz</p>

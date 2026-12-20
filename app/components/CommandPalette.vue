@@ -11,6 +11,7 @@ const go = (hash: string) => () => { open.value = false; navigateTo('/' + hash) 
 const ext = (url: string) => () => { open.value = false; window.open(url, '_blank', 'noopener') }
 const cmds = computed<Cmd[]>(() => [
   { group: 'Navigate', label: 'Projects', hint: '#projects', run: go('#projects') },
+  { group: 'Navigate', label: 'AI & LLM work', hint: '#ai', run: go('#ai') },
   { group: 'Navigate', label: 'Tech stack', hint: '#stack', run: go('#stack') },
   { group: 'Navigate', label: 'Experience', hint: '#experience', run: go('#experience') },
   { group: 'Navigate', label: 'Contact', hint: '#contact', run: go('#contact') },

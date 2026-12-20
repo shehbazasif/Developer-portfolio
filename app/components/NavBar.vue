@@ -3,9 +3,10 @@ import { profile } from '~/data/site'
 const open = usePalette()
 const nav = [
   { n: '01', label: 'projects', to: '/#projects' },
-  { n: '02', label: 'stack', to: '/#stack' },
-  { n: '04', label: 'experience', to: '/#experience' },
-  { n: '05', label: 'contact', to: '/#contact' },
+  { n: '02', label: 'ai', to: '/#ai' },
+  { n: '03', label: 'stack', to: '/#stack' },
+  { n: '05', label: 'experience', to: '/#experience' },
+  { n: '06', label: 'contact', to: '/#contact' },
 ]
 </script>
 

@@ -10,7 +10,7 @@ export const profile = {
   phoneHref: 'tel:+97451238500',
   available: 'Available from January · remote or Doha',
   intro:
-    'I build fast, accessible web apps with Vue and Nuxt, and I design them too. That means fewer handoff gaps, real states for every edge case, and interfaces that ship looking like the Figma file.',
+    'I build fast, accessible web apps with Vue and Nuxt, and I design them too. I also build LLM features in Python: RAG assistants, auto-grading and copy tools, with guardrails and a human in the loop.',
   links: [
     { label: 'GitHub', href: 'https://github.com/shehbazasif' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
@@ -117,6 +117,7 @@ export const stack = [
   { group: 'Languages', items: ['JavaScript (ES2023)', 'TypeScript', 'HTML5', 'CSS3'] },
   { group: 'Frameworks', items: ['Vue 3', 'Nuxt 3/4', 'Pinia', 'Vue Router', 'Vite'] },
   { group: 'Styling & UI', items: ['Tailwind CSS', 'CSS animations', 'Responsive layout', 'Design tokens', 'Accessibility (WCAG 2.2)'] },
+  { group: 'AI & LLM', items: ['Python', 'LLM APIs', 'Azure OpenAI', 'Azure AI Search', 'RAG', 'Vector databases', 'Prompt engineering', 'Prompt-injection defence', 'PyTorch', 'Responsible AI'] },
   { group: 'Tooling', items: ['Git & GitHub', 'Netlify', 'Playwright', 'npm', 'VS Code'] },
   { group: 'Design', items: ['Figma', 'Prototyping', 'Design systems', 'Photoshop', 'Illustrator'] },
 ]
@@ -128,12 +129,56 @@ export const principles = [
   { title: 'Readable over clever', code: '// why, not what', body: 'Small components, plain names and comments that explain decisions, so the next developer can move fast.' },
 ]
 
+// AI & LLM work. Keep only what you can explain in an interview.
+export const aiWork = [
+  {
+    org: 'Grey Owls Technologies',
+    title: 'AI question generation & auto-grading',
+    body: 'Python services calling LLM APIs, with prompts that write quiz questions and grade answers. Answers are grounded in course content with RAG, and student answers are screened to block prompt injection.',
+    guard: 'Responsible AI: teachers review every AI score before it counts.',
+    tags: ['Python', 'LLM APIs', 'Prompt engineering', 'RAG', 'Prompt-injection defence'],
+  },
+  {
+    org: 'La Victoire DBD',
+    title: 'Website assistant on Azure OpenAI',
+    body: 'A chat assistant on the company website. It answers from the company’s own content, retrieved with Azure AI Search (RAG), instead of from the model’s memory.',
+    guard: 'Azure content filters plus prompt-injection checks on every message.',
+    tags: ['Azure OpenAI', 'Azure AI Search', 'RAG', 'Content filters'],
+  },
+  {
+    org: 'Chic and Clicks',
+    title: 'Product & campaign copy with LLMs',
+    body: 'A Python workflow that uses LLM APIs to draft product descriptions and campaign text for the e-commerce store.',
+    guard: 'A person reviews and edits every draft before it is published.',
+    metric: '40% faster',
+    tags: ['Python', 'LLM APIs', 'Prompt engineering', 'Human review'],
+  },
+  {
+    org: 'QSTP',
+    title: 'RAG prototype with a vector database',
+    body: 'A Python retrieval-augmented generation prototype: documents are chunked, embedded and stored in a vector database, then retrieved to ground the model’s answers.',
+    tags: ['Python', 'RAG', 'Embeddings', 'Vector database'],
+  },
+  {
+    org: 'Sahl Digital',
+    title: 'Weather-forecasting agent & a local LLM',
+    body: 'An AI agent that produces weather forecasts, and a language model run locally with PyTorch instead of a hosted API.',
+    tags: ['Python', 'PyTorch', 'AI agents', 'Local LLM'],
+  },
+  {
+    org: 'FeroFerto',
+    title: 'Rider demand forecasting & matching (prototype)',
+    body: 'A prototype AI platform that forecasts how many riders delivery companies will need and matches riders to companies.',
+    tags: ['Forecasting', 'Matching', 'Prototype'],
+  },
+]
+
 // From LinkedIn.
 export const experience = [
-  { hash: 'f3a9c1e', years: '2026 — now', role: 'UI/UX Designer & Frontend', org: 'FeroFerto', place: 'Greece · remote', note: 'Rider portal and booking products, from flows to production Nuxt UI.' },
-  { hash: 'b81d07a', years: '2025 — 2026', role: 'Frontend Developer & UI/UX Designer', org: 'La Victoire DBD', place: 'Doha, Qatar', note: 'Built and designed the company’s digital platforms to a premium brand.' },
-  { hash: '5c2e94f', years: '2023 — 2025', role: 'Frontend Developer', org: 'Grey Owls Technologies', place: 'Pakistan', note: 'Turned UI/UX designs into user-focused Vue and Nuxt interfaces.' },
-  { hash: '9e47b2d', years: '2020 — 2025', role: 'Product Designer & Web Developer', org: 'Chic and Clicks', place: 'Athens, Greece · remote', note: 'Designed and built a responsive e-commerce site.' },
+  { hash: 'f3a9c1e', years: '2026 — now', role: 'UI/UX Designer & Frontend', org: 'FeroFerto', place: 'Greece · remote', note: 'Rider portal and booking products in Nuxt, plus a prototype AI platform that forecasts rider demand and matches riders to delivery companies.' },
+  { hash: 'b81d07a', years: '2025 — 2026', role: 'Frontend Developer & UI/UX Designer', org: 'La Victoire DBD', place: 'Doha, Qatar', note: 'Built and designed the company’s digital platforms, including an Azure OpenAI website assistant grounded in Azure AI Search.' },
+  { hash: '5c2e94f', years: '2023 — 2025', role: 'Frontend Developer', org: 'Grey Owls Technologies', place: 'Pakistan', note: 'Built Vue and Nuxt interfaces, and LLM features in Python for question generation, auto-grading and RAG over course content.' },
+  { hash: '9e47b2d', years: '2020 — 2025', role: 'Product Designer & Web Developer', org: 'Chic and Clicks', place: 'Athens, Greece · remote', note: 'Designed and built a responsive e-commerce site, plus a Python + LLM workflow for product and campaign text (40% faster).' },
   { hash: '27f0d8b', years: '2023 — 2025', role: 'Graphic & Web Design Tutor', org: 'Fast Academy', place: 'Gujar Khan, Pakistan', note: 'Taught HTML, CSS, JavaScript, Photoshop and Illustrator.' },
   { hash: 'c04a6e1', years: '2019 — now', role: 'Freelance Designer & Developer', org: 'Upwork', place: 'Remote', note: 'Web and digital design for clients worldwide.' },
 ]
